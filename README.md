@@ -1,51 +1,88 @@
-# Tsion Bekalu – Portfolio
+# Tsion Bekalu | Portfolio
 
-React + TypeScript + Tailwind CSS + Lucide icons, built with Vite.
+Personal portfolio website of **Tsion Bekalu**, a Software Engineering student at Addis Ababa University (BSc, 2023–2028), built to apply for software engineering internships.
+
+**Live site:** https://your-link.vercel.app
+
+## About
+
+The site presents my projects, UI/UX design work, internship experience, skills and certifications in one place. It is fully responsive and designed to be easy to read on desktop, tablet and mobile.
+
+## Sections
+
+- **Home:** introduction and links to my projects and CV
+- **About:** background, education and areas of interest
+- **Skills:** languages, web, mobile and data tools, and design tools
+- **Selected Work:** coding projects with screenshots, filters and detail pop-ups
+- **Design Work:** UI/UX projects, with a scrollable view of each project's screens
+- **Experience:** vertical timeline of my UI/UX design internships
+- **Certifications:** browsable certificates with verification links
+- **Contact:** email, LinkedIn and GitHub
+
+## Tech stack
+
+- React 18 and TypeScript
+- Tailwind CSS
+- Vite
+- Lucide and React Icons
 
 ## Run locally
-Requires Node.js 18+.
-```
+
+Requires Node.js 18 or newer.
+
+```bash
+git clone https://github.com/tsion-bekalu/portfolio.git
+cd portfolio
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
+npm run dev
 ```
 
-## Structure
+Open http://localhost:5173 in your browser.
+
+Other commands:
+
+```bash
+npm run build     # create a production build in dist/
+npm run preview   # preview the production build locally
 ```
-index.html            SEO metadata, fonts, favicon link
-public/favicon.svg    Favicon
-public/projects/      Put project screenshots here
-src/data.ts           ALL content: profile, projects, experience, skills
-src/components/       Navbar, Section, Projects (cards + modal), Sections (Hero, About, Experience, Skills, Contact)
-tailwind.config.js    Color palette and fonts
+
+## Project structure
+
+```
+public/
+  projects/            project and design screenshots
+  certificates/        certificate images
+  Tsion-Bekalu-CV.pdf  downloadable CV
+src/
+  data.ts              all site content (projects, experience, skills, certificates)
+  App.tsx              page layout
+  index.css            colors and animations
+  components/
+    Navbar.tsx
+    Section.tsx
+    Sections.tsx       Hero, About, Experience, Process, Contact
+    Skills.tsx
+    Projects.tsx       Selected Work and Design Work
+    Certifications.tsx
+    Illustrations.tsx
+    Characters.tsx
 ```
 
-## Common edits (all in `src/data.ts`)
-- **Email / LinkedIn:** fill in `profile.email` and `profile.linkedin`. The Contact section switches from placeholders to real links and enables the email button.
-- **Screenshots:** copy an image (PNG/JPG/WebP, about 1200px wide) to `public/projects/`, then set `image: "/projects/your-file.png"` on that project.
-- **Team vs individual:** set `collaboration` to `"team"` or `"individual"`. Projects 2 and 3 are `"unspecified"` because it wasn't confirmed; no badge shows until you set it.
-- **Add a project:** add a new object to the `projects` array (title, type, collaboration, tech, description, github, optional image). The card and detail modal appear automatically.
-- **Page title / description:** edit `index.html`.
+## Updating the content
 
-## v2 additions
-- **Accent color picker** (bottom-left): Cocoa, Moss, Plum, Ochre. Colors are CSS variables in `src/index.css`; add a theme by adding a `[data-theme="name"]` block and an entry in `ThemePicker.tsx`.
-- **Project filters** use each project's `category` ("Web" | "Mobile") and `collaboration` in `src/data.ts`.
-- **Certifications** are in `src/data.ts`. Add `year` and `link` (credential URL) when you have them; a "Verify" link appears automatically.
-- **Hero art** (`HeroArt.tsx`) drifts with the pointer; motion is disabled for reduced-motion users.
+Almost everything is edited in `src/data.ts`:
 
-## v3 (template look)
-- Illustrations are inline SVG in `src/components/Illustrations.tsx` and follow the accent color picker.
-- **Download CV:** copy your CV to `public/` and set `profile.cv` in `src/data.ts`; the hero button switches from "Contact Me" to "Download CV".
-- **Experience dates:** add `period: "2024"` to an entry in `experience` to show it.
-- **"My Process"** is generic wording in `src/data.ts`; edit or delete it. Remove `<Process />` from `App.tsx` to drop the section.
-- The picker defaults to Orange (matches your reference); Cocoa is your original beige-brown.
+- **Add a project:** add an object to `projects` (or `designWork`) with a title, description, technologies, GitHub link and optional image.
+- **Add screenshots:** put images in `public/projects/` and set `image: "/projects/your-file.webp"`.
+- **Add a certificate:** put the image in `public/certificates/` and add an entry to `certifications`.
+- **Update contact details or CV:** edit the `profile` object.
 
-## v4
-- **Skills** are now 3 groups (edit in `src/data.ts`).
-- **Certificates:** put images in `public/certificates/` and set `image: "/certificates/name.png"` per certificate. Hover/focus/tap an icon to preview.
-- **Characters** (`Characters.tsx`): a walking girl under the hero and a tail-wagging cat on the footer. Remove `<WalkLane />` in `App.tsx` or `<Cat />` in `Sections.tsx` to drop them. They stand still for reduced-motion users.
+## Deployment
 
-## v5
-- Real content added from the CV (dates, bullets, contact). The CV is `public/Tsion-Bekalu-CV.pdf`; replace the file to update it.
-- **Design Work** section: items in `designWork` (`src/data.ts`). Add a public Figma prototype link with `figma: "https://..."`.
-- Images were converted to WebP in `public/projects/` and `public/certificates/`.
+The site is deployed on Vercel. Every push to the `main` branch publishes the latest version automatically.
+
+## Contact
+
+- Email: tbekalu80@gmail.com
+- LinkedIn: https://www.linkedin.com/in/tsion-bekalu-68198435a/
+- GitHub: https://github.com/tsion-bekalu
